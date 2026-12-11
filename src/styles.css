@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Tailwind manba fayli. BU FAYLNI tahrirlang, public/css/style.css ni emas!
+   Yig'ish:  npm run build:css
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Asosiy ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* sticky navbar ostida sarlavha yashirinmasligi uchun */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.cyan');
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: rgb(15 23 42 / 0.6); }
+  ::-webkit-scrollbar-thumb { background: theme('colors.brand.600'); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: theme('colors.brand.500'); }
+}
+
+/* ---------- Komponentlar ---------- */
+@layer components {
+  /* Shisha (glass) kartalar.
+     :where(.dark) — o'ziga xoslik (specificity) past bo'lishi uchun, shunda
+     border-l-4, border-brand-500 kabi utility klasslar uni bemalol bosib o'tadi. */
+  .glass-card {
+    background-color: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(148 163 184 / 0.25);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  :where(.dark) .glass-card {
+    background-color: rgb(15 23 42 / 0.65);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+
+  .glass-nav {
+    background-color: rgb(255 255 255 / 0.8);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+  :where(.dark) .glass-nav {
+    background-color: rgb(10 15 30 / 0.85);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Hover paytida gradient chegara (ichki qismni bo'yamaydi) */
+  .glow-effect { position: relative; }
+  .glow-effect::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, #6366f1, #06b6d4, #ec4899, #6366f1);
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+    animation: moveGradient 4s ease infinite;
+  }
+  .glow-effect:hover::before,
+  .glow-effect:focus-within::before { opacity: 1; }
+
+  /* Navbar — joriy bo'lim havolasi */
+  .nav-link[aria-current='true'] {
+    @apply !text-brand-600 !bg-brand-500/10 dark:!text-brand-300;
+  }
+
+  /* Ko'nikmalar filtri tugmalari */
+  .skill-btn[aria-pressed='true'] {
+    @apply !bg-brand-600 !text-white !border-transparent shadow-md shadow-brand-500/30;
+  }
+
+  /* Loyiha kartasi: butun karta bosiladigan bo'lishi uchun tugma ustiga cho'zilgan qatlam */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  /* Forma maydonlari */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl text-sm transition
+      bg-slate-100 dark:bg-slate-900/80
+      border border-slate-300 dark:border-slate-800
+      text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500
+      focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30;
+  }
+  .form-input[aria-invalid='true'] {
+    @apply !border-red-500 focus:!ring-red-500/30;
+  }
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Kursor ortidagi yorug'lik (faqat sichqoncha bor qurilmalarda) ---------- */
+#cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.12) 0%, rgb(6 182 212 / 0.05) 40%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 60;
+  will-change: transform;
+}
+#cursor-glow.is-active { opacity: 1; }
+@media not all and (hover: hover) and (pointer: fine) {
+  #cursor-glow { display: none !important; }
+}
+
+/* Fon "blob" animatsiyasi uchun kechikishlar */
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* ---------- Scroll paytida paydo bo'lish (faqat JS yoqilganda) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ko'nikma chiziqlari ko'ringanda to'lib boradi */
+.js .skill-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+.js .is-visible .skill-bar { transform: scaleX(1); }
+
+/* ---------- Modal, toast, yuqoriga tugmasi ---------- */
+#project-modal.open { display: flex; }
+#project-modal.open > div { animation: modalIn 0.25s ease-out; }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+#toast {
+  transform: translateY(1rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+#toast.show {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Terminal kursori */
+.terminal-caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Chop etish (Ctrl+P) ---------- */
+@media print {
+  .js .reveal, .js .skill-bar { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #cursor-glow, #back-to-top, #toast, header, #terminal { display: none !important; }
+  .glass-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- Harakatni kamaytirishni tanlagan foydalanuvchilar uchun ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .skill-bar { transform: none; }
+}
