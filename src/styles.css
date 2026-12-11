@@ -210,7 +210,10 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
   background: #020617;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+  /* Zaxira: JS nima sababdan bo'lmasin ishlamasa ham 4 soniyada yopiladi */
+  animation: preloaderFailsafe 0.5s ease 4s forwards;
 }
+@keyframes preloaderFailsafe { to { opacity: 0; visibility: hidden; } }
 .js #preloader.is-done { opacity: 0; visibility: hidden; }
 .preloader-logo { animation: preloaderPulse 1s ease-in-out infinite alternate; }
 .preloader-bar { width: 140px; height: 3px; border-radius: 9999px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
