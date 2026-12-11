@@ -131,7 +131,7 @@
   document.addEventListener('click', function (e) {
     if (!mobileMenu.classList.contains('hidden') && !e.target.closest('header')) setMobileMenu(false);
   });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) {
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) {
     if (e.matches) setMobileMenu(false);
   });
 
