@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Abduaziz Tojiboyev — Dasturchi va 3D mutaxassis | Portfolio</title>
-    <meta name="description" content="Abduaziz Tojiboyev — FarDTU talabasi, Python/C++ dasturchi, 3D modellashtirish va tarmoq muhandisligi bo'yicha portfolio.">
+    <title>Abduaziz Tojiboyev — Mobil va dasturiy ta'minot dasturchisi | Portfolio</title>
+    <meta name="description" content="Abduaziz Tojiboyev — FarDTU talabasi. Flutter va Kotlin'da Android ilovalar, Python/C++ dasturlar, 3D modellashtirish, tarmoq muhandisligi va MS Office bo'yicha portfolio.">
     <meta name="author" content="Abduaziz Tojiboyev">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#020617">
@@ -14,9 +14,9 @@
     <meta property="og:locale" content="uz_UZ">
     <meta property="og:site_name" content="Abduaziz.dev">
     <meta property="og:title" content="Abduaziz Tojiboyev — Portfolio">
-    <meta property="og:description" content="Python, C++, 3ds Max va Cisco Packet Tracer bo'yicha loyihalar.">
+    <meta property="og:description" content="Flutter, Kotlin, Python va C++ bo'yicha loyihalar. Mobil ilovalar, 3D va tarmoq yechimlari.">
     <meta property="og:url" content="https://abduaziz2004.github.io/portfolio/">
-    <meta property="og:image" content="https://abduaziz2004.github.io/portfolio/images/og-image.jpg">
+    <meta property="og:image" content="https://abduaziz2004.github.io/portfolio/images/og-image.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -36,36 +36,46 @@
     <!-- Asosiy uslublar (Tailwind orqali yig'ilgan: npm run build:css) -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Skriptlar (defer — HTML to'liq yuklangandan keyin ishlaydi) -->
     <script src="js/projects-data.js" defer></script>
     <script src="js/main.js" defer></script>
 
-    <!-- Qidiruv tizimlari uchun tuzilgan ma'lumot -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Abduaziz Tojiboyev",
-        "jobTitle": "Software Developer",
+        "jobTitle": "Mobile & Software Developer",
         "url": "https://abduaziz2004.github.io/portfolio/",
+        "image": "https://abduaziz2004.github.io/portfolio/images/profile.jpg",
         "email": "mailto:abduazizt2004@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Farg'ona", "addressCountry": "UZ" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Farg'ona davlat texnika universiteti" },
-        "knowsAbout": ["Python", "C++", "3ds Max", "Cisco Packet Tracer", "HTML", "CSS", "JavaScript", "Node.js"],
+        "knowsLanguage": ["uz", "en"],
+        "knowsAbout": ["Flutter", "Dart", "Kotlin", "Android Studio", "Python", "C++", "3ds Max", "Cisco Packet Tracer", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "HTML", "CSS", "JavaScript", "Node.js"],
         "sameAs": ["https://t.me/ADD_885", "https://github.com/Abduaziz2004"]
     }
     </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Klaviatura foydalanuvchilari uchun: to'g'ridan-to'g'ri asosiy qismga o'tish -->
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-brand-600 focus:text-white">Asosiy qismga o'tish</a>
 
-    <!-- Kursor ortidagi yorug'lik -->
+    <!-- Yuklanish ekrani (JS bo'lmasa ko'rinmaydi) -->
+    <div id="preloader" aria-hidden="true">
+        <div class="preloader-logo font-mono text-3xl font-bold">
+            <span class="text-brand-400">&lt;</span><span class="text-white">AT</span><span class="text-accent-cyan">/&gt;</span>
+        </div>
+        <div class="preloader-bar"><span></span></div>
+    </div>
+
+    <!-- Scroll progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <div id="cursor-glow" aria-hidden="true"></div>
 
-    <!-- Fondagi rangli yorug'lik dog'lari -->
+    <!-- Fon: rangli dog'lar va nuqtali to'r -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <div class="bg-dots absolute inset-0"></div>
         <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/20 dark:bg-brand-600/30 rounded-full filter blur-[100px] animate-blob"></div>
         <div class="absolute top-1/3 -right-40 w-96 h-96 bg-accent-cyan/20 dark:bg-accent-cyan/25 rounded-full filter blur-[100px] animate-blob animation-delay-2000"></div>
         <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-accent-pink/20 dark:bg-accent-pink/25 rounded-full filter blur-[100px] animate-blob animation-delay-4000"></div>
@@ -76,32 +86,29 @@
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Asosiy menyu">
             <div class="flex items-center justify-between h-16">
 
-                <!-- Logo -->
                 <a href="#hero" class="flex items-center gap-2 group" aria-label="Abduaziz.dev — bosh sahifa">
                     <span class="font-mono text-xl font-bold text-brand-600 dark:text-brand-400 group-hover:rotate-12 transition-transform duration-300" aria-hidden="true">&lt;</span>
                     <span class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Abduaziz.dev</span>
                     <span class="font-mono text-xl font-bold text-brand-600 dark:text-brand-400 group-hover:-rotate-12 transition-transform duration-300" aria-hidden="true">/&gt;</span>
                 </a>
 
-                <!-- Kompyuter uchun menyu -->
                 <div class="hidden lg:flex items-center gap-1">
                     <a href="#about" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Men haqimda</a>
+                    <a href="#mobile" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Mobil</a>
                     <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Ko'nikmalar</a>
                     <a href="#services" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Xizmatlar</a>
-                    <a href="#timeline" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Yo'l xaritasi</a>
                     <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Loyihalar</a>
-                    <a href="#terminal" class="nav-link px-3 py-2 font-mono text-xs text-accent-cyan hover:bg-accent-cyan/10 rounded-lg transition border border-accent-cyan/30"><i class="fa-solid fa-terminal mr-1" aria-hidden="true"></i> CLI Mode</a>
+                    <a href="#terminal" class="nav-link px-3 py-2 font-mono text-xs text-accent-cyan hover:bg-accent-cyan/10 rounded-lg transition border border-accent-cyan/30"><i class="fa-solid fa-terminal mr-1" aria-hidden="true"></i> CLI</a>
                     <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Bog'lanish</a>
                 </div>
 
-                <!-- Boshqaruv tugmalari -->
                 <div class="flex items-center gap-3">
                     <button id="theme-toggle" type="button" aria-label="Yorug' mavzuga o'tish" class="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:ring-2 hover:ring-brand-500 transition">
                         <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden text-brand-600" aria-hidden="true"></i>
                         <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-amber-400" aria-hidden="true"></i>
                     </button>
 
-                    <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-brand-600 to-accent-cyan rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 active:scale-95 transition-all">
+                    <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" class="magnetic hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-brand-600 to-accent-cyan rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-shadow">
                         <i class="fa-brands fa-telegram text-sm" aria-hidden="true"></i> Telegram
                     </a>
 
@@ -112,9 +119,9 @@
             </div>
         </nav>
 
-        <!-- Mobil menyu -->
         <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-900/95 backdrop-blur-lg px-4 pt-2 pb-6 space-y-1">
             <a href="#about" class="nav-link mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10">Men haqimda</a>
+            <a href="#mobile" class="nav-link mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10">Mobil dasturlash</a>
             <a href="#skills" class="nav-link mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10">Ko'nikmalar</a>
             <a href="#services" class="nav-link mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10">Xizmatlar</a>
             <a href="#timeline" class="nav-link mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10">Yo'l xaritasi</a>
@@ -131,12 +138,11 @@
 
     <!-- 1. HERO -->
     <section id="hero" class="relative z-10 min-h-[calc(100svh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
 
-            <!-- Chap ustun: matn -->
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
 
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 backdrop-blur-md">
+                <div class="hero-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 backdrop-blur-md">
                     <span class="relative flex w-2 h-2" aria-hidden="true">
                         <span class="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
                         <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -144,186 +150,189 @@
                     <span>Yangi loyihalar va hamkorlikka ochiqman</span>
                 </div>
 
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight font-display leading-tight">
-                    Salom, men <br class="hidden sm:inline">
-                    <span class="gradient-text">Abduaziz Tojiboyev</span>
+                <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight font-display leading-[1.05]">
+                    <span class="hero-in block text-slate-900 dark:text-white">Salom, men</span>
+                    <span class="split-text gradient-text gradient-animate block pb-2">Abduaziz Tojiboyev</span>
                 </h1>
 
-                <!-- Typewriter -->
-                <p class="text-xl sm:text-2xl font-mono text-slate-600 dark:text-slate-300 min-h-[2.5rem] flex items-center justify-center lg:justify-start gap-2">
+                <p class="hero-in text-xl sm:text-2xl font-mono text-slate-600 dark:text-slate-300 min-h-[2.5rem] flex items-center justify-center lg:justify-start gap-2 flex-wrap">
                     <span>Men</span>
-                    <span id="typewriter" class="text-brand-600 dark:text-brand-400 font-semibold" aria-live="off">Python dasturchiman</span><span class="terminal-caret text-brand-500 -ml-1.5" aria-hidden="true">|</span>
+                    <span id="typewriter" class="text-brand-600 dark:text-brand-400 font-semibold" aria-live="off">Flutter'da ilovalar yarataman</span><span class="terminal-caret text-brand-500 -ml-1.5" aria-hidden="true">|</span>
                 </p>
 
-                <blockquote class="text-base sm:text-lg text-slate-600 dark:text-slate-400 italic border-l-4 border-brand-500 pl-4 py-1 max-w-2xl mx-auto lg:mx-0 text-left">
+                <p class="hero-in text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Farg'ona davlat texnika universiteti talabasi. <strong class="text-slate-900 dark:text-white font-semibold">Android Studio</strong>'da
+                    <strong class="text-slate-900 dark:text-white font-semibold">Flutter</strong> va <strong class="text-slate-900 dark:text-white font-semibold">Kotlin</strong> yordamida mobil ilovalar yarataman.
+                    Python va C++ dasturlash, 3D modellashtirish (3ds Max), tarmoq muhandisligi (Cisco) hamda MS Office bilan ham bemalol ishlayman.
+                </p>
+
+                <blockquote class="hero-in text-base sm:text-lg text-slate-600 dark:text-slate-400 italic border-l-4 border-brand-500 pl-4 py-1 max-w-2xl mx-auto lg:mx-0 text-left">
                     “Harakat qil, to‘xtab qolma.”
                 </blockquote>
 
-                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                    Farg'ona davlat texnika universiteti talabasi. Zamonaviy dasturlash (Python, C++), 3D modellashtirish (3ds Max) hamda tarmoq muhandisligi (Cisco Packet Tracer) sohasida kompleks yechimlar yarataman.
-                </p>
-
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
-                    <a href="#contact" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-cyan text-white font-semibold shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                <div class="hero-in flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#mobile" class="magnetic btn-shine px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-cyan text-white font-semibold shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 transition-shadow duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobil ishlarim
+                    </a>
+                    <a href="#contact" class="magnetic px-6 py-3.5 rounded-2xl glass-card text-slate-800 dark:text-slate-100 font-semibold hover:bg-slate-200/50 dark:hover:bg-slate-800/80 transition-colors duration-300 flex items-center gap-2 border-slate-300 dark:border-slate-700">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Bog'lanish
                     </a>
-                    <a href="#projects" class="px-6 py-3.5 rounded-2xl glass-card text-slate-800 dark:text-slate-100 font-semibold hover:bg-slate-200/50 dark:hover:bg-slate-800/80 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 border-slate-300 dark:border-slate-700">
-                        <i class="fa-solid fa-cubes" aria-hidden="true"></i> Loyihalarim
-                    </a>
-                    <a href="https://github.com/Abduaziz2004" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 rounded-2xl glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-400 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                    <a href="https://github.com/Abduaziz2004" target="_blank" rel="noopener noreferrer" class="magnetic px-4 py-3.5 rounded-2xl glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-300 flex items-center gap-2">
                         <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
                     </a>
                 </div>
 
-                <!-- Asosiy ko'rsatkichlar -->
-                <dl class="pt-8 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                <dl class="hero-in pt-8 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
                     <div>
-                        <dt class="sr-only">Ko'nikmalar soni</dt>
-                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-brand-600 dark:text-brand-400">5+</dd>
-                        <dd class="text-xs text-slate-500 dark:text-slate-400 font-medium">Asosiy ko'nikmalar</dd>
+                        <dt class="sr-only">Texnologiyalar soni</dt>
+                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-brand-600 dark:text-brand-400"><span data-count="12">12</span>+</dd>
+                        <dd class="text-xs text-slate-500 dark:text-slate-400 font-medium">Texnologiya va vosita</dd>
                     </div>
                     <div>
-                        <dt class="sr-only">O'quv maskani</dt>
-                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-accent-cyan">FarDTU</dd>
-                        <dd class="text-xs text-slate-500 dark:text-slate-400 font-medium">O'quv maskani</dd>
+                        <dt class="sr-only">Yo'nalishlar</dt>
+                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-accent-cyan"><span data-count="5">5</span></dd>
+                        <dd class="text-xs text-slate-500 dark:text-slate-400 font-medium">Yo'nalish: mobil, dastur, 3D, tarmoq, ofis</dd>
                     </div>
                     <div>
                         <dt class="sr-only">Ishtiyoq</dt>
-                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-accent-pink">100%</dd>
+                        <dd class="text-2xl sm:text-3xl font-extrabold font-display text-accent-pink"><span data-count="100">100</span>%</dd>
                         <dd class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ishtiyoq va intilish</dd>
                     </div>
                 </dl>
             </div>
 
-            <!-- O'ng ustun: profil kartasi -->
+            <!-- Profil: aylanuvchi gradient halqa + suzuvchi texnologiya belgilari -->
             <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-full max-w-md group">
-
-                    <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-600 via-accent-cyan to-accent-pink rounded-3xl blur-xl opacity-60 group-hover:opacity-90 transition duration-1000 animate-pulse-slow" aria-hidden="true"></div>
-
-                    <div class="relative glass-card rounded-3xl p-6 sm:p-8 space-y-6 overflow-hidden">
-
-                        <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-800 border-2 border-slate-200 dark:border-slate-700/60 shadow-2xl">
-                            <picture>
-                                <source srcset="images/profile.webp" type="image/webp">
-                                <img id="profile-photo" src="images/profile.jpg" alt="Abduaziz Tojiboyev" width="720" height="960" fetchpriority="high" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            </picture>
-
-                            <!-- Rasm yuklanmasa ko'rinadigan zaxira -->
-                            <div class="fallback-avatar hidden absolute inset-0 bg-gradient-to-br from-brand-700 via-slate-900 to-accent-cyan flex-col items-center justify-center text-white p-6 text-center">
-                                <div class="w-24 h-24 rounded-full bg-white/10 flex items-center justify-center text-3xl font-extrabold font-display mb-3 border border-white/20 shadow-inner">AT</div>
-                                <span class="text-lg font-bold">Abduaziz Tojiboyev</span>
-                                <span class="text-xs text-slate-300">Software Developer</span>
-                            </div>
-
-                            <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-xs text-white flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                                FarDTU talabasi
+                <div class="hero-photo relative w-full max-w-sm sm:max-w-md">
+                    <div class="tilt relative" data-tilt>
+                        <div class="photo-ring rounded-[2rem] p-[3px]">
+                            <div class="relative rounded-[calc(2rem-3px)] overflow-hidden bg-slate-900 aspect-[4/5]">
+                                <picture>
+                                    <source srcset="images/profile.webp" type="image/webp">
+                                    <img id="profile-photo" src="images/profile.jpg" alt="Abduaziz Tojiboyev" width="600" height="800" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top">
+                                </picture>
+                                <div class="fallback-avatar hidden absolute inset-0 bg-gradient-to-br from-brand-700 via-slate-900 to-accent-cyan flex-col items-center justify-center text-white p-6 text-center">
+                                    <div class="w-24 h-24 rounded-full bg-white/10 flex items-center justify-center text-3xl font-extrabold font-display mb-3 border border-white/20">AT</div>
+                                    <span class="text-lg font-bold">Abduaziz Tojiboyev</span>
+                                </div>
+                                <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/90 to-transparent" aria-hidden="true"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                                    <div>
+                                        <p class="font-display font-bold text-lg leading-tight">Abduaziz Tojiboyev</p>
+                                        <p class="text-xs text-slate-300">Mobile &amp; Software Developer</p>
+                                    </div>
+                                    <span class="flex items-center gap-1.5 text-[11px] bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                                        <i class="fa-solid fa-location-dot text-accent-cyan" aria-hidden="true"></i> Farg'ona
+                                    </span>
+                                </div>
                             </div>
                         </div>
 
-                        <dl class="space-y-3 text-sm">
-                            <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-user-graduate text-brand-500 mr-2 w-4" aria-hidden="true"></i>To'liq ismi:</dt>
-                                <dd class="font-semibold text-slate-800 dark:text-slate-200 text-right">Abduaziz Tojiboyev A.</dd>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot text-accent-cyan mr-2 w-4" aria-hidden="true"></i>Joylashuv:</dt>
-                                <dd class="font-semibold text-slate-800 dark:text-slate-200 text-right">Farg'ona, O'zbekiston</dd>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-language text-accent-pink mr-2 w-4" aria-hidden="true"></i>Tillar:</dt>
-                                <dd class="font-semibold text-slate-800 dark:text-slate-200 text-right">O'zbek, Ingliz tili</dd>
-                            </div>
-                        </dl>
-
-                        <div class="pt-4 flex items-center justify-around border-t border-slate-200 dark:border-slate-800/80">
-                            <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="p-2.5 w-11 text-center rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-brand-500 hover:text-white transition-all text-slate-600 dark:text-slate-300">
-                                <i class="fa-brands fa-telegram text-lg" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://github.com/Abduaziz2004" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2.5 w-11 text-center rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-900 dark:hover:bg-white dark:hover:text-slate-900 hover:text-white transition-all text-slate-600 dark:text-slate-300">
-                                <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
-                            </a>
-                            <a href="mailto:abduazizt2004@gmail.com" aria-label="Email" class="p-2.5 w-11 text-center rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-accent-pink hover:text-white transition-all text-slate-600 dark:text-slate-300">
-                                <i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i>
-                            </a>
-                            <a href="tel:+998935033504" aria-label="Telefon" class="p-2.5 w-11 text-center rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-accent-cyan hover:text-white transition-all text-slate-600 dark:text-slate-300">
-                                <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i>
-                            </a>
+                        <!-- Suzuvchi belgilar -->
+                        <div class="float-badge -left-6 sm:-left-12 top-10" aria-hidden="true">
+                            <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+                            <span><b>Flutter</b><small>Dart</small></span>
                         </div>
-
+                        <div class="float-badge -right-4 sm:-right-10 top-1/3 [animation-delay:1.2s]" aria-hidden="true">
+                            <span class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center"><i class="fa-solid fa-k"></i></span>
+                            <span><b>Kotlin</b><small>Android</small></span>
+                        </div>
+                        <div class="float-badge -left-4 sm:-left-10 bottom-24 [animation-delay:2.1s]" aria-hidden="true">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-brands fa-android"></i></span>
+                            <span><b>Android Studio</b><small>IDE</small></span>
+                        </div>
+                        <div class="float-badge -right-4 sm:-right-10 top-[60%] [animation-delay:3s]" aria-hidden="true">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-brands fa-python"></i></span>
+                            <span><b>Python</b><small>C++</small></span>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
 
+        <a href="#marquee" class="scroll-hint hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-slate-400 hover:text-brand-400" aria-label="Pastga aylantirish">
+            <span class="mouse"><span></span></span>
+            Scroll
+        </a>
+    </section>
+
+    <!-- TEXNOLOGIYALAR LENTASI -->
+    <section id="marquee" class="relative z-10 py-8 border-y border-slate-200/60 dark:border-slate-800/60 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm overflow-hidden" aria-label="Texnologiyalar">
+        <div class="marquee">
+            <ul class="marquee-track">
+                <li><i class="fa-solid fa-layer-group text-sky-400" aria-hidden="true"></i> Flutter</li>
+                <li><i class="fa-solid fa-bullseye text-cyan-400" aria-hidden="true"></i> Dart</li>
+                <li><i class="fa-solid fa-k text-violet-400" aria-hidden="true"></i> Kotlin</li>
+                <li><i class="fa-brands fa-android text-emerald-400" aria-hidden="true"></i> Android Studio</li>
+                <li><i class="fa-brands fa-python text-amber-400" aria-hidden="true"></i> Python</li>
+                <li><i class="fa-solid fa-code text-blue-400" aria-hidden="true"></i> C++</li>
+                <li><i class="fa-brands fa-html5 text-orange-500" aria-hidden="true"></i> HTML5</li>
+                <li><i class="fa-brands fa-css3-alt text-sky-500" aria-hidden="true"></i> CSS3</li>
+                <li><i class="fa-brands fa-js text-yellow-400" aria-hidden="true"></i> JavaScript</li>
+                <li><i class="fa-brands fa-node-js text-green-500" aria-hidden="true"></i> Node.js</li>
+                <li><i class="fa-brands fa-git-alt text-orange-600" aria-hidden="true"></i> Git &amp; GitHub</li>
+                <li><i class="fa-solid fa-cube text-pink-400" aria-hidden="true"></i> 3ds Max</li>
+                <li><i class="fa-solid fa-network-wired text-emerald-500" aria-hidden="true"></i> Cisco Packet Tracer</li>
+                <li><i class="fa-solid fa-file-word text-blue-500" aria-hidden="true"></i> Word</li>
+                <li><i class="fa-solid fa-file-excel text-green-600" aria-hidden="true"></i> Excel</li>
+                <li><i class="fa-solid fa-file-powerpoint text-orange-500" aria-hidden="true"></i> PowerPoint</li>
+            </ul>
         </div>
     </section>
 
     <!-- 2. MEN HAQIMDA -->
-    <section id="about" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+    <section id="about" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto space-y-12">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Tanishuv</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Men haqimda batafsil</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">01 · Tanishuv</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Men haqimda</h2>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
 
-                <div class="reveal lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+                <div class="reveal lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 space-y-6 flex flex-col justify-between" data-reveal="left">
                     <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
                         <p>
-                            Salom! Men <strong class="text-slate-900 dark:text-white">Abduaziz Tojiboyev Abduhakim o‘g‘li</strong> bo'laman. Hozirda Farg'ona davlat texnika universitetida axborot texnologiyalari yo'nalishida ta'lim olmoqdaman.
+                            Salom! Men <strong class="text-slate-900 dark:text-white">Abduaziz Tojiboyev Abduhakim o‘g‘li</strong> bo'laman. Farg'ona davlat texnika universitetida axborot texnologiyalari yo'nalishida ta'lim olmoqdaman.
                         </p>
                         <p>
-                            Texnologiyalarga bo'lgan qiziqishim dasturlash mantig'ini chuqur o'rganishdan boshlangan. Men <span class="text-brand-600 dark:text-brand-400 font-semibold">Python</span> va <span class="text-brand-600 dark:text-brand-400 font-semibold">C++</span> tillarida turli murakkab algoritmik masalalarni yechaman va amaliy dasturlar yarataman.
+                            Eng katta qiziqishim — <span class="text-sky-500 font-semibold">mobil dasturlash</span>. <span class="text-slate-900 dark:text-white font-semibold">Android Studio</span> muhitida
+                            <span class="text-sky-500 font-semibold">Flutter (Dart)</span> yordamida chiroyli va tez ishlaydigan kross-platforma ilovalar, <span class="text-violet-500 font-semibold">Kotlin</span>'da esa native Android ilovalar yozaman.
                         </p>
                         <p>
-                            Dasturlashdan tashqari, uch o'lchamli tasvirlash — <span class="text-accent-pink font-semibold">3ds Max</span> dasturida 3D modellar yaratish hamda <span class="text-accent-cyan font-semibold">Cisco Packet Tracer</span> yordamida kompyuter tarmoqlari topologiyasini loyihalash bo'yicha amaliy ko'nikmalarga egaman.
+                            Shuningdek, <span class="text-brand-600 dark:text-brand-400 font-semibold">Python</span> va <span class="text-brand-600 dark:text-brand-400 font-semibold">C++</span>'da algoritmik masalalar va amaliy dasturlar, <span class="text-accent-pink font-semibold">3ds Max</span>'da 3D modellar yarataman,
+                            <span class="text-accent-cyan font-semibold">Cisco Packet Tracer</span>'da tarmoq topologiyalarini loyihalayman. <span class="text-emerald-500 font-semibold">MS Office</span> (Word, Excel, PowerPoint) dasturlarida bemalol ishlayman.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                        <div class="flex items-start gap-3">
-                            <div class="p-2.5 rounded-xl bg-brand-500/10 text-brand-500" aria-hidden="true">
-                                <i class="fa-solid fa-lightbulb text-xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Muammolarni yechish</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Algoritmik va mantiqiy fikrlash</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="p-2.5 rounded-xl bg-accent-cyan/10 text-accent-cyan" aria-hidden="true">
-                                <i class="fa-solid fa-graduation-cap text-xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Doimiy rivojlanish</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Yangi IT trendlarni o'zlashtirish</p>
-                            </div>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+                        <div class="about-trait"><i class="fa-solid fa-mobile-screen-button text-sky-500" aria-hidden="true"></i><span>Mobil ilovalar</span></div>
+                        <div class="about-trait"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i><span>Muammo yechish</span></div>
+                        <div class="about-trait"><i class="fa-solid fa-rocket text-accent-pink" aria-hidden="true"></i><span>Tez o'rganish</span></div>
+                        <div class="about-trait"><i class="fa-solid fa-people-group text-emerald-500" aria-hidden="true"></i><span>Jamoada ishlash</span></div>
                     </div>
                 </div>
 
                 <div class="space-y-6 flex flex-col justify-between">
 
-                    <div class="reveal glass-card rounded-3xl p-6 border-l-4 border-l-brand-500 space-y-3">
+                    <div class="reveal glass-card rounded-3xl p-6 border-l-4 border-l-brand-500 space-y-3" data-reveal="right">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Oliy ta'lim</span>
                             <span class="text-xs px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-500 dark:text-brand-300 font-mono">Talaba</span>
                         </div>
                         <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white">Farg'ona davlat texnika universiteti (FarDTU)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Muhandislik va axborot texnologiyalari bo'yicha zamonaviy bilimlar bazasi.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Axborot texnologiyalari — muhandislik va dasturlash bo'yicha zamonaviy bilimlar.</p>
                     </div>
 
-                    <div class="reveal glass-card rounded-3xl p-6 border-l-4 border-l-accent-cyan space-y-4">
+                    <div class="reveal glass-card rounded-3xl p-6 border-l-4 border-l-accent-cyan space-y-4" data-reveal="right">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-accent-cyan">Til bilimlari</h3>
                         <div class="space-y-3">
                             <div>
                                 <div class="flex justify-between text-sm mb-1">
                                     <span class="font-medium text-slate-800 dark:text-slate-200">O'zbek tili</span>
-                                    <span class="text-xs text-slate-500 font-mono">Ona tili (Native)</span>
+                                    <span class="text-xs text-slate-500 font-mono">Ona tili</span>
                                 </div>
                                 <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="presentation">
                                     <div class="skill-bar h-full bg-accent-cyan w-full rounded-full"></div>
@@ -341,9 +350,9 @@
                         </div>
                     </div>
 
-                    <div class="reveal glass-card rounded-3xl p-6 bg-gradient-to-br from-brand-600/10 to-accent-pink/10 border-brand-500/20 text-center space-y-3">
+                    <div class="reveal glass-card rounded-3xl p-6 bg-gradient-to-br from-brand-600/10 to-accent-pink/10 border-brand-500/20 text-center space-y-3" data-reveal="right">
                         <i class="fa-solid fa-headset text-3xl text-brand-500" aria-hidden="true"></i>
-                        <h3 class="font-bold text-slate-900 dark:text-white">Savollaringiz bormi?</h3>
+                        <h3 class="font-bold text-slate-900 dark:text-white">Ilova g'oyangiz bormi?</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Telegram orqali doim aloqadaman</p>
                         <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" class="inline-block w-full py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-xs uppercase tracking-wider shadow-md hover:bg-brand-700 transition">@ADD_885 ga yozish</a>
                     </div>
@@ -353,143 +362,281 @@
         </div>
     </section>
 
-    <!-- 3. KO'NIKMALAR -->
-    <section id="skills" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
-        <div class="max-w-7xl mx-auto space-y-12">
+    <!-- 3. MOBIL DASTURLASH -->
+    <section id="mobile" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto space-y-14">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Texnologik arsenal</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Mening ko'nikmalarim</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Yo'nalishlar bo'yicha saralab ko'rishingiz mumkin</p>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">02 · Asosiy yo'nalish</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Mobil <span class="gradient-text">dasturlash</span></h2>
+                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Android Studio — Flutter va Kotlin bilan g'oyadan tayyor ilovagacha</p>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
-            <!-- Filtr tugmalari -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+                <!-- Telefon maketi -->
+                <div class="reveal flex justify-center" data-reveal="zoom">
+                    <div class="relative">
+                        <div class="absolute -inset-10 bg-gradient-to-tr from-sky-500/30 via-brand-500/20 to-violet-500/30 blur-3xl rounded-full" aria-hidden="true"></div>
+                        <div class="phone tilt" data-tilt aria-hidden="true">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="flex items-center justify-between px-5 pt-3 text-[10px] text-slate-300 font-semibold">
+                                    <span id="phone-clock">9:41</span>
+                                    <span class="flex gap-1"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span>
+                                </div>
+                                <div class="phone-slides">
+                                    <!-- Ekran 1: ilova bosh sahifasi -->
+                                    <div class="phone-slide is-active">
+                                        <p class="text-[11px] text-slate-400">Xush kelibsiz 👋</p>
+                                        <p class="text-lg font-bold text-white font-display">Mening ilovam</p>
+                                        <div class="mt-3 rounded-2xl p-4 bg-gradient-to-br from-sky-500 to-brand-600 text-white">
+                                            <p class="text-[10px] opacity-80">Bugungi faollik</p>
+                                            <p class="text-2xl font-extrabold">87%</p>
+                                            <div class="mt-2 h-1.5 rounded-full bg-white/25"><div class="h-full w-[87%] rounded-full bg-white"></div></div>
+                                        </div>
+                                        <div class="mt-3 grid grid-cols-2 gap-2">
+                                            <div class="rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-list-check text-sky-400"></i><p class="text-[10px] text-slate-300 mt-1">Vazifalar</p></div>
+                                            <div class="rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-chart-pie text-violet-400"></i><p class="text-[10px] text-slate-300 mt-1">Statistika</p></div>
+                                            <div class="rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-bell text-amber-400"></i><p class="text-[10px] text-slate-300 mt-1">Eslatmalar</p></div>
+                                            <div class="rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-gear text-emerald-400"></i><p class="text-[10px] text-slate-300 mt-1">Sozlamalar</p></div>
+                                        </div>
+                                    </div>
+                                    <!-- Ekran 2: ro'yxat -->
+                                    <div class="phone-slide">
+                                        <p class="text-lg font-bold text-white font-display">Vazifalar</p>
+                                        <div class="mt-3 space-y-2">
+                                            <div class="flex items-center gap-3 rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-[11px] text-slate-200">UI dizayn tayyor</span></div>
+                                            <div class="flex items-center gap-3 rounded-xl bg-slate-800 p-3"><i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-[11px] text-slate-200">API bilan ulash</span></div>
+                                            <div class="flex items-center gap-3 rounded-xl bg-slate-800 p-3"><i class="fa-regular fa-circle text-slate-500"></i><span class="text-[11px] text-slate-200">Testlash</span></div>
+                                            <div class="flex items-center gap-3 rounded-xl bg-slate-800 p-3"><i class="fa-regular fa-circle text-slate-500"></i><span class="text-[11px] text-slate-200">APK yig'ish 🚀</span></div>
+                                        </div>
+                                        <div class="mt-4 ml-auto w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-lg shadow-sky-500/40"><i class="fa-solid fa-plus"></i></div>
+                                    </div>
+                                    <!-- Ekran 3: statistika -->
+                                    <div class="phone-slide">
+                                        <p class="text-lg font-bold text-white font-display">Statistika</p>
+                                        <div class="mt-4 flex items-end justify-between h-32 gap-2 px-1">
+                                            <span class="bar h-[40%]"></span><span class="bar h-[65%]"></span><span class="bar h-[50%]"></span>
+                                            <span class="bar h-[85%]"></span><span class="bar h-[70%]"></span><span class="bar h-[95%]"></span><span class="bar h-[60%]"></span>
+                                        </div>
+                                        <div class="mt-2 flex justify-between text-[9px] text-slate-500 px-1"><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span></div>
+                                        <div class="mt-4 rounded-xl bg-slate-800 p-3 flex items-center justify-between">
+                                            <span class="text-[11px] text-slate-300">Haftalik o'sish</span><span class="text-xs font-bold text-emerald-400">+24%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-0 inset-x-0 flex justify-around py-3 bg-slate-900/90 border-t border-slate-800 text-slate-500 text-sm">
+                                    <i class="fa-solid fa-house text-sky-400"></i><i class="fa-solid fa-list-check"></i><i class="fa-solid fa-chart-simple"></i><i class="fa-solid fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kod oynasi va imkoniyatlar -->
+                <div class="space-y-6">
+                    <div class="reveal rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl" data-reveal="right">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+                            <div class="flex gap-1.5" aria-hidden="true">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-amber-500"></span><span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="flex gap-1 text-[11px] font-mono" role="tablist" aria-label="Kod namunasi tili">
+                                <button type="button" role="tab" data-code-tab="flutter" aria-selected="true" class="code-tab px-3 py-1 rounded-md">main.dart</button>
+                                <button type="button" role="tab" data-code-tab="kotlin" aria-selected="false" class="code-tab px-3 py-1 rounded-md">MainActivity.kt</button>
+                            </div>
+                        </div>
+                        <pre class="p-5 text-[12px] sm:text-[13px] leading-relaxed font-mono text-slate-300 overflow-x-auto min-h-[16rem]"><code id="code-view"></code><span class="terminal-caret text-sky-400" aria-hidden="true">▍</span></pre>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="reveal mobile-feature glass-card" data-reveal="up">
+                            <i class="fa-solid fa-layer-group text-sky-500" aria-hidden="true"></i>
+                            <div><h3>Flutter &amp; Dart</h3><p>Bitta kod bilan Android va iOS uchun chiroyli, tez ilovalar.</p></div>
+                        </div>
+                        <div class="reveal mobile-feature glass-card" data-reveal="up">
+                            <i class="fa-solid fa-k text-violet-500" aria-hidden="true"></i>
+                            <div><h3>Kotlin (native)</h3><p>Android uchun native ilovalar, zamonaviy Kotlin sintaksisi.</p></div>
+                        </div>
+                        <div class="reveal mobile-feature glass-card" data-reveal="up">
+                            <i class="fa-brands fa-android text-emerald-500" aria-hidden="true"></i>
+                            <div><h3>Android Studio</h3><p>Loyiha tuzish, emulyator, debugging va APK yig'ish.</p></div>
+                        </div>
+                        <div class="reveal mobile-feature glass-card" data-reveal="up">
+                            <i class="fa-solid fa-palette text-accent-pink" aria-hidden="true"></i>
+                            <div><h3>UI / UX</h3><p>Material Design asosida qulay va moslashuvchan interfeyslar.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KO'NIKMALAR -->
+    <section id="skills" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-7xl mx-auto space-y-12">
+
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">03 · Texnologik arsenal</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Ko'nikmalarim</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Yo'nalishlar bo'yicha saralab ko'ring</p>
+                <div class="head-line" aria-hidden="true"></div>
+            </div>
+
             <div class="reveal flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Ko'nikmalarni saralash">
                 <button type="button" data-filter="all" aria-pressed="true" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Barchasi</button>
+                <button type="button" data-filter="mobile" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Mobil</button>
                 <button type="button" data-filter="dev" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Dasturlash</button>
-                <button type="button" data-filter="design" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">3D va grafika</button>
+                <button type="button" data-filter="design" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">3D</button>
                 <button type="button" data-filter="network" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Tarmoqlar</button>
+                <button type="button" data-filter="office" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Ofis</button>
                 <button type="button" data-filter="soft" aria-pressed="false" class="skill-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider glass-card text-slate-600 dark:text-slate-300 hover:text-brand-500 transition">Tillar</button>
             </div>
 
+            <!-- Foizlarni o'zingiz o'zgartirishingiz mumkin: w-[80%], aria-valuenow va ko'rinadigan raqam -->
             <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
 
-                <!-- Python -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="dev">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="mobile">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-brands fa-python"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Python</h3>
-                                <span class="text-xs text-slate-500">Backend va avtomatlashtirish</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Flutter &amp; Dart</h3><span class="text-xs text-slate-500">Kross-platforma ilovalar</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">80%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Telegram botlar yaratish, skriptlar, ma'lumotlarga ishlov berish va algoritmik yechimlar.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Widget'lar, holat boshqaruvi, navigatsiya, animatsiyalar va moslashuvchan dizayn.</p>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Flutter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                        <div class="skill-bar h-full bg-gradient-to-r from-sky-400 to-brand-500 w-[80%] rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="mobile">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-k"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Kotlin</h3><span class="text-xs text-slate-500">Native Android</span></div>
+                        </div>
+                        <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">75%</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Activity va layout'lar, ro'yxatlar, ma'lumotlarni saqlash va Android SDK bilan ishlash.</p>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Kotlin" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                        <div class="skill-bar h-full bg-gradient-to-r from-violet-500 to-accent-pink w-[75%] rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="mobile">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-brands fa-android"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Android Studio</h3><span class="text-xs text-slate-500">IDE va vositalar</span></div>
+                        </div>
+                        <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">80%</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Emulyator, Logcat, debugging, Gradle va tayyor APK fayllarni yig'ish.</p>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Android Studio" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                        <div class="skill-bar h-full bg-gradient-to-r from-emerald-500 to-accent-cyan w-[80%] rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="dev">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-brands fa-python"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Python</h3><span class="text-xs text-slate-500">Botlar va avtomatlashtirish</span></div>
+                        </div>
+                        <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">80%</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Telegram botlar, skriptlar, ma'lumotlarga ishlov berish va algoritmik yechimlar.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Python" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-amber-500 to-brand-500 w-[80%] rounded-full"></div>
                     </div>
                 </article>
 
-                <!-- C++ -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="dev">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="dev">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-solid fa-code"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">C++</h3>
-                                <span class="text-xs text-slate-500">Tizimli dasturlash</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">C++</h3><span class="text-xs text-slate-500">Tizimli dasturlash</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">70%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">OOP tamoyillari, xotira bilan ishlash, obyektga yo'naltirilgan va tezkor algoritmlar.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">OOP tamoyillari, xotira bilan ishlash, STL va tezkor algoritmlar.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="C++" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-blue-500 to-accent-cyan w-[70%] rounded-full"></div>
                     </div>
                 </article>
 
-                <!-- HTML/CSS/JS -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="dev">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="dev">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-brands fa-html5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">HTML5 / CSS3 / JS</h3>
-                                <span class="text-xs text-slate-500">Frontend asoslari</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-brands fa-html5"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">HTML / CSS / JS</h3><span class="text-xs text-slate-500">Veb asoslari</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">75%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Adaptiv va moslashuvchan interfeyslar, Tailwind CSS, Node.js/Express va dinamik veb-sahifalar.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Adaptiv sahifalar, Tailwind CSS, Node.js/Express va Git/GitHub.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="HTML, CSS, JavaScript" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-orange-500 to-amber-400 w-[75%] rounded-full"></div>
                     </div>
                 </article>
 
-                <!-- 3ds Max -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="design">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="design">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-accent-pink/10 text-accent-pink flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-solid fa-cube"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">3ds Max</h3>
-                                <span class="text-xs text-slate-500">3D modellashtirish</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-accent-pink/10 text-accent-pink flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-cube"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">3ds Max</h3><span class="text-xs text-slate-500">3D modellashtirish</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">65%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Interyer va eksteryer 3D modellarini yaratish, tekstura berish hamda vizualizatsiya.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Interyer va eksteryer modellari, tekstura, yoritish va vizualizatsiya.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="3ds Max" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-accent-pink to-purple-600 w-[65%] rounded-full"></div>
                     </div>
                 </article>
 
-                <!-- Cisco -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="network">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="network">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-solid fa-network-wired"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cisco Packet Tracer</h3>
-                                <span class="text-xs text-slate-500">Tarmoq injeneriyasi</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Cisco Packet Tracer</h3><span class="text-xs text-slate-500">Tarmoq injeneriyasi</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">70%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">IP-manzillash, router va kommutatorlarni sozlash, LAN/WAN topologiyalari.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">IP-manzillash, VLAN, router va kommutatorlarni sozlash, LAN/WAN topologiyalari.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Cisco Packet Tracer" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-emerald-500 to-accent-cyan w-[70%] rounded-full"></div>
                     </div>
                 </article>
 
-                <!-- Ingliz tili -->
-                <article class="skill-card reveal glass-card rounded-3xl p-6 space-y-4 transition-all duration-300 glow-effect" data-category="soft">
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="office">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-2xl" aria-hidden="true">
-                                <i class="fa-solid fa-comments"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Ingliz tili (B2)</h3>
-                                <span class="text-xs text-slate-500">Muloqot va hujjatlar</span>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-file-word"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">MS Office</h3><span class="text-xs text-slate-500">Word · Excel · PowerPoint</span></div>
+                        </div>
+                        <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">90%</span>
+                    </div>
+                    <div class="flex gap-2 text-[11px] font-semibold">
+                        <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400"><i class="fa-solid fa-file-word mr-1" aria-hidden="true"></i>Hujjatlar</span>
+                        <span class="px-2 py-1 rounded-lg bg-green-600/10 text-green-700 dark:text-green-400"><i class="fa-solid fa-file-excel mr-1" aria-hidden="true"></i>Jadvallar</span>
+                        <span class="px-2 py-1 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400"><i class="fa-solid fa-file-powerpoint mr-1" aria-hidden="true"></i>Taqdimotlar</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Rasmiy hujjatlar, formulali jadvallar va diagrammalar, chiroyli taqdimotlar — bemalol.</p>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="MS Office" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                        <div class="skill-bar h-full bg-gradient-to-r from-blue-500 via-green-500 to-orange-500 w-[90%] rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="skill-card reveal tilt glass-card rounded-3xl p-6 space-y-4 glow-effect" data-tilt data-category="soft">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-solid fa-comments"></i></div>
+                            <div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Ingliz tili (B2)</h3><span class="text-xs text-slate-500">Muloqot va hujjatlar</span></div>
                         </div>
                         <span class="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">65%</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Texnik hujjatlarni o'qish, xalqaro manbalar bilan ishlash hamda erkin muloqot.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Texnik hujjatlarni o'qish, xalqaro manbalar bilan ishlash va erkin muloqot.</p>
                     <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-label="Ingliz tili" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
                         <div class="skill-bar h-full bg-gradient-to-r from-accent-cyan to-brand-500 w-[65%] rounded-full"></div>
                     </div>
@@ -499,86 +646,121 @@
         </div>
     </section>
 
-    <!-- 4. XIZMATLAR -->
-    <section id="services" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- 5. XIZMATLAR -->
+    <section id="services" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
         <div class="max-w-7xl mx-auto space-y-12">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Imkoniyatlar</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Sizga qanday yordam bera olaman?</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">04 · Imkoniyatlar</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Sizga qanday yordam bera olaman?</h2>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <article class="reveal glass-card rounded-3xl p-8 space-y-4 hover:-translate-y-2 transition-all duration-300 border-t-4 border-t-brand-500">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-3xl" aria-hidden="true">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white">Python avtomatlashtirish va botlar</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Biznesingiz yoki shaxsiy ehtiyojlaringiz uchun Telegram botlar yaratish, ma'lumotlarni avtomatik yig'ish (parsing) va skriptlar ishlab chiqish.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">01</span>
+                    <div class="service-icon bg-sky-500/10 text-sky-500"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+                    <h3>Mobil ilovalar</h3>
+                    <p>Flutter yoki Kotlin'da g'oyangizni Android (va Flutter bilan iOS) ilovasiga aylantiraman — dizayndan APK'gacha.</p>
                 </article>
-
-                <article class="reveal glass-card rounded-3xl p-8 space-y-4 hover:-translate-y-2 transition-all duration-300 border-t-4 border-t-accent-pink">
-                    <div class="w-14 h-14 rounded-2xl bg-accent-pink/10 text-accent-pink flex items-center justify-center text-3xl" aria-hidden="true">
-                        <i class="fa-solid fa-cubes"></i>
-                    </div>
-                    <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white">3D modellashtirish</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">3ds Max dasturida obyektlar, mebellar, interyer detallari va arxitektura elementlarining uch o'lchamli modellarini sifatli yaratish.</p>
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">02</span>
+                    <div class="service-icon bg-brand-500/10 text-brand-500"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+                    <h3>Python botlar va skriptlar</h3>
+                    <p>Telegram botlar, ma'lumotlarni avtomatik yig'ish (parsing) va kundalik ishlarni avtomatlashtiruvchi skriptlar.</p>
                 </article>
-
-                <article class="reveal glass-card rounded-3xl p-8 space-y-4 hover:-translate-y-2 transition-all duration-300 border-t-4 border-t-accent-cyan">
-                    <div class="w-14 h-14 rounded-2xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-3xl" aria-hidden="true">
-                        <i class="fa-solid fa-network-wired"></i>
-                    </div>
-                    <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white">Kompyuter tarmoqlari</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Cisco Packet Tracer'da kichik va o'rta tashkilotlar uchun xavfsiz va samarali tarmoq topologiyalarini loyihalash hamda sozlash.</p>
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">03</span>
+                    <div class="service-icon bg-orange-500/10 text-orange-500"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                    <h3>Veb-sahifalar</h3>
+                    <p>Zamonaviy, moslashuvchan landing va portfolio sahifalar — HTML, Tailwind CSS va JavaScript bilan.</p>
+                </article>
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">04</span>
+                    <div class="service-icon bg-accent-pink/10 text-accent-pink"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
+                    <h3>3D modellashtirish</h3>
+                    <p>3ds Max'da mebel, interyer detallari va arxitektura elementlarining sifatli 3D modellari.</p>
+                </article>
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">05</span>
+                    <div class="service-icon bg-accent-cyan/10 text-accent-cyan"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+                    <h3>Kompyuter tarmoqlari</h3>
+                    <p>Cisco Packet Tracer'da tashkilotlar uchun xavfsiz va samarali tarmoq topologiyalarini loyihalash.</p>
+                </article>
+                <article class="reveal service-card glass-card" data-reveal="up">
+                    <span class="service-num">06</span>
+                    <div class="service-icon bg-emerald-500/10 text-emerald-500"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
+                    <h3>Ofis hujjatlari</h3>
+                    <p>Word'da rasmiy hujjatlar, Excel'da formulali jadval va hisobotlar, PowerPoint'da ta'sirli taqdimotlar.</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- 5. TA'LIM VA YO'L XARITASI -->
-    <section id="timeline" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- 6. YO'L XARITASI -->
+    <section id="timeline" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
         <div class="max-w-5xl mx-auto space-y-12">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Rivojlanish bosqichlari</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Ta'lim va yo'l xaritasi</h2>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">05 · Rivojlanish bosqichlari</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Ta'lim va yo'l xaritasi</h2>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
-            <ol class="relative border-l-2 border-slate-300 dark:border-slate-700 ml-4 md:ml-36 space-y-8">
+            <ol class="timeline relative border-l-2 border-slate-300 dark:border-slate-700 ml-4 md:ml-36 space-y-8">
 
-                <li class="reveal relative pl-8 md:pl-10 group">
-                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-50 dark:border-slate-950 group-hover:scale-150 transition-transform" aria-hidden="true"></div>
+                <li class="reveal relative pl-8 md:pl-10 group" data-reveal="left">
+                    <div class="timeline-dot bg-brand-500" aria-hidden="true"></div>
                     <div class="hidden md:block absolute -left-36 top-1 w-28 text-right font-mono text-xs font-bold text-brand-600 dark:text-brand-400">Hozirgi vaqt</div>
                     <div class="glass-card rounded-2xl p-6 space-y-2">
                         <span class="md:hidden inline-block text-xs font-mono font-bold text-brand-500 mb-1">Hozirgi vaqt</span>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">FarDTU — Axborot texnologiyalari o'quv dasturi</h3>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">FarDTU — Axborot texnologiyalari</h3>
                         <p class="text-xs text-slate-500">Farg'ona davlat texnika universiteti</p>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Algoritmlar, ma'lumotlar tuzilmasi, obyektga yo'naltirilgan dasturlash va tarmoq xavfsizligi fanlarini chuqurlashtirilgan holda o'rganish.</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Algoritmlar, ma'lumotlar tuzilmasi, obyektga yo'naltirilgan dasturlash va tarmoq xavfsizligi fanlarini chuqur o'rganish.</p>
                     </div>
                 </li>
 
-                <li class="reveal relative pl-8 md:pl-10 group">
-                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-cyan border-4 border-slate-50 dark:border-slate-950 group-hover:scale-150 transition-transform" aria-hidden="true"></div>
+                <li class="reveal relative pl-8 md:pl-10 group" data-reveal="left">
+                    <div class="timeline-dot bg-sky-500" aria-hidden="true"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 w-28 text-right font-mono text-xs font-bold text-sky-500">Mobil</div>
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span class="md:hidden inline-block text-xs font-mono font-bold text-sky-500 mb-1">Mobil</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Android Studio: Flutter va Kotlin</h3>
+                        <p class="text-xs text-slate-500">Mobil dasturlash</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Flutter (Dart) bilan kross-platforma, Kotlin bilan native Android ilovalar yaratish: interfeys, navigatsiya, ma'lumotlar va APK yig'ish.</p>
+                    </div>
+                </li>
+
+                <li class="reveal relative pl-8 md:pl-10 group" data-reveal="left">
+                    <div class="timeline-dot bg-accent-cyan" aria-hidden="true"></div>
                     <div class="hidden md:block absolute -left-36 top-1 w-28 text-right font-mono text-xs font-bold text-accent-cyan">Muhandislik</div>
                     <div class="glass-card rounded-2xl p-6 space-y-2">
                         <span class="md:hidden inline-block text-xs font-mono font-bold text-accent-cyan mb-1">Muhandislik</span>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cisco Packet Tracer va tarmoq loyihalari</h3>
                         <p class="text-xs text-slate-500">Amaliy tarmoq muhandisligi</p>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Kichik va yirik tashkilotlar uchun virtual tarmoqlarni qurish, statik va dinamik marshrutlash tamoyillarini o'zlashtirish.</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Virtual tarmoqlarni qurish, statik va dinamik marshrutlash tamoyillarini o'zlashtirish.</p>
                     </div>
                 </li>
 
-                <li class="reveal relative pl-8 md:pl-10 group">
-                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-pink border-4 border-slate-50 dark:border-slate-950 group-hover:scale-150 transition-transform" aria-hidden="true"></div>
+                <li class="reveal relative pl-8 md:pl-10 group" data-reveal="left">
+                    <div class="timeline-dot bg-accent-pink" aria-hidden="true"></div>
                     <div class="hidden md:block absolute -left-36 top-1 w-28 text-right font-mono text-xs font-bold text-accent-pink">3D grafika</div>
                     <div class="glass-card rounded-2xl p-6 space-y-2">
                         <span class="md:hidden inline-block text-xs font-mono font-bold text-accent-pink mb-1">3D grafika</span>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-white">3ds Max va kompyuter grafikasi</h3>
                         <p class="text-xs text-slate-500">Visual Art &amp; Design</p>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Uch o'lchamli geometrik figuralar va obyektlar bilan ishlash, tekstura va yoritish texnikasini amalda qo'llash.</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Uch o'lchamli obyektlar bilan ishlash, tekstura va yoritish texnikasini amalda qo'llash.</p>
+                    </div>
+                </li>
+
+                <li class="reveal relative pl-8 md:pl-10 group" data-reveal="left">
+                    <div class="timeline-dot bg-emerald-500" aria-hidden="true"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 w-28 text-right font-mono text-xs font-bold text-emerald-500">Asos</div>
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span class="md:hidden inline-block text-xs font-mono font-bold text-emerald-500 mb-1">Asos</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Kompyuter savodxonligi va MS Office</h3>
+                        <p class="text-xs text-slate-500">Word · Excel · PowerPoint</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Hujjatlar, jadvallar va taqdimotlar bilan erkin ishlash — har qanday jamoada kerakli amaliy ko'nikma.</p>
                     </div>
                 </li>
 
@@ -586,15 +768,15 @@
         </div>
     </section>
 
-    <!-- 6. LOYIHALAR (kartalar js/projects-data.js dan yaratiladi) -->
-    <section id="projects" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- 7. LOYIHALAR (js/projects-data.js dan yaratiladi) -->
+    <section id="projects" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
         <div class="max-w-7xl mx-auto space-y-12">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Portfolio</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Mening loyihalarim</h2>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">06 · Portfolio</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Loyihalarim</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400">Tafsilotlarni ko'rish uchun loyiha ustiga bosing</p>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
@@ -606,25 +788,26 @@
         </div>
     </section>
 
-    <!-- 7. INTERAKTIV TERMINAL -->
-    <section id="terminal" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- 8. INTERAKTIV TERMINAL -->
+    <section id="terminal" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
         <div class="max-w-4xl mx-auto space-y-8">
 
-            <div class="reveal text-center space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-accent-cyan">Dasturchilar uslubi</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Interaktiv CLI terminal</h2>
+            <div class="reveal section-head text-center space-y-3">
+                <p class="eyebrow">07 · Dasturchilar uslubi</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Interaktiv terminal</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     Buyruqni yozing yoki bosing:
-                    <button type="button" data-cmd="help" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">help</button>
-                    <button type="button" data-cmd="about" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">about</button>
-                    <button type="button" data-cmd="skills" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">skills</button>
-                    <button type="button" data-cmd="projects" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">projects</button>
-                    <button type="button" data-cmd="contact" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">contact</button>
-                    <button type="button" data-cmd="clear" class="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan">clear</button>
+                    <button type="button" data-cmd="help" class="cmd-chip">help</button>
+                    <button type="button" data-cmd="about" class="cmd-chip">about</button>
+                    <button type="button" data-cmd="mobile" class="cmd-chip">mobile</button>
+                    <button type="button" data-cmd="skills" class="cmd-chip">skills</button>
+                    <button type="button" data-cmd="projects" class="cmd-chip">projects</button>
+                    <button type="button" data-cmd="contact" class="cmd-chip">contact</button>
+                    <button type="button" data-cmd="clear" class="cmd-chip">clear</button>
                 </p>
             </div>
 
-            <div class="reveal bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 font-mono text-sm text-slate-200">
+            <div class="reveal bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 font-mono text-sm text-slate-200" data-reveal="zoom">
                 <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-800">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full bg-red-500 inline-block" aria-hidden="true"></span>
@@ -650,91 +833,66 @@
         </div>
     </section>
 
-    <!-- 8. ALOQA -->
-    <section id="contact" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- 9. ALOQA -->
+    <section id="contact" class="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/50 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
         <div class="max-w-7xl mx-auto space-y-12">
 
-            <div class="reveal text-center max-w-3xl mx-auto space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Aloqa</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Keling, birga ishlaymiz!</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Menga xabar qoldiring yoki to'g'ridan-to'g'ri bog'laning</p>
-                <div class="w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-cyan mx-auto rounded-full" aria-hidden="true"></div>
+            <div class="reveal section-head text-center max-w-3xl mx-auto space-y-3">
+                <p class="eyebrow">08 · Aloqa</p>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display">Keling, birga <span class="gradient-text">yaratamiz!</span></h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Ilova, bot yoki sayt g'oyangiz bo'lsa — yozing</p>
+                <div class="head-line" aria-hidden="true"></div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-                <!-- Aloqa kartalari -->
                 <div class="lg:col-span-5 space-y-4">
 
-                    <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" class="reveal glass-card rounded-3xl p-5 sm:p-6 flex items-center justify-between group hover:border-brand-500 transition duration-300">
+                    <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" class="reveal contact-card glass-card group hover:border-brand-500" data-reveal="left">
                         <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
-                                <i class="fa-brands fa-telegram"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-semibold text-slate-400 uppercase">Telegram</span>
-                                <p class="text-base font-bold text-slate-900 dark:text-white">@ADD_885</p>
-                            </div>
+                            <div class="contact-icon bg-brand-500/10 text-brand-500" aria-hidden="true"><i class="fa-brands fa-telegram"></i></div>
+                            <div><span class="text-xs font-semibold text-slate-400 uppercase">Telegram</span><p class="text-base font-bold text-slate-900 dark:text-white">@ADD_885</p></div>
                         </div>
                         <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-brand-500 transition" aria-hidden="true"></i>
                     </a>
 
-                    <div class="reveal glass-card rounded-3xl p-5 sm:p-6 flex items-center justify-between group hover:border-accent-pink transition duration-300">
+                    <div class="reveal contact-card glass-card hover:border-accent-pink" data-reveal="left">
                         <a href="mailto:abduazizt2004@gmail.com" class="flex items-center gap-4 min-w-0">
-                            <div class="w-12 h-12 rounded-2xl bg-accent-pink/10 text-accent-pink flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <span class="text-xs font-semibold text-slate-400 uppercase">Email</span>
-                                <p class="text-base font-bold text-slate-900 dark:text-white truncate">abduazizt2004@gmail.com</p>
-                            </div>
+                            <div class="contact-icon bg-accent-pink/10 text-accent-pink" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="min-w-0"><span class="text-xs font-semibold text-slate-400 uppercase">Email</span><p class="text-base font-bold text-slate-900 dark:text-white truncate">abduazizt2004@gmail.com</p></div>
                         </a>
                         <button type="button" data-copy="abduazizt2004@gmail.com" data-label="Email manzil" class="p-2.5 w-10 rounded-xl bg-slate-200/50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-500 shrink-0 ml-2" aria-label="Email manzilni nusxalash" title="Nusxalash">
                             <i class="fa-solid fa-copy" aria-hidden="true"></i>
                         </button>
                     </div>
 
-                    <div class="reveal glass-card rounded-3xl p-5 sm:p-6 flex items-center justify-between group hover:border-accent-cyan transition duration-300">
+                    <div class="reveal contact-card glass-card hover:border-accent-cyan" data-reveal="left">
                         <a href="tel:+998935033504" class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-accent-cyan/10 text-accent-cyan flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-semibold text-slate-400 uppercase">Telefon</span>
-                                <p class="text-base font-bold text-slate-900 dark:text-white">+998&nbsp;93&nbsp;503&nbsp;35&nbsp;04</p>
-                            </div>
+                            <div class="contact-icon bg-accent-cyan/10 text-accent-cyan" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                            <div><span class="text-xs font-semibold text-slate-400 uppercase">Telefon</span><p class="text-base font-bold text-slate-900 dark:text-white">+998&nbsp;93&nbsp;503&nbsp;35&nbsp;04</p></div>
                         </a>
                         <button type="button" data-copy="+998935033504" data-label="Telefon raqam" class="p-2.5 w-10 rounded-xl bg-slate-200/50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-500 shrink-0 ml-2" aria-label="Telefon raqamni nusxalash" title="Nusxalash">
                             <i class="fa-solid fa-copy" aria-hidden="true"></i>
                         </button>
                     </div>
 
-                    <a href="https://github.com/Abduaziz2004" target="_blank" rel="noopener noreferrer" class="reveal glass-card rounded-3xl p-5 sm:p-6 flex items-center justify-between group hover:border-slate-400 transition duration-300">
+                    <a href="https://github.com/Abduaziz2004" target="_blank" rel="noopener noreferrer" class="reveal contact-card glass-card group hover:border-slate-400" data-reveal="left">
                         <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-slate-500/10 text-slate-700 dark:text-slate-200 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
-                                <i class="fa-brands fa-github"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-semibold text-slate-400 uppercase">GitHub</span>
-                                <p class="text-base font-bold text-slate-900 dark:text-white">Abduaziz2004</p>
-                            </div>
+                            <div class="contact-icon bg-slate-500/10 text-slate-700 dark:text-slate-200" aria-hidden="true"><i class="fa-brands fa-github"></i></div>
+                            <div><span class="text-xs font-semibold text-slate-400 uppercase">GitHub</span><p class="text-base font-bold text-slate-900 dark:text-white">Abduaziz2004</p></div>
                         </div>
                         <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition" aria-hidden="true"></i>
                     </a>
 
-                    <div class="reveal glass-card rounded-3xl p-5 sm:p-6 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs font-semibold text-slate-400 uppercase">Manzil</span>
-                            <p class="text-base font-bold text-slate-900 dark:text-white">Farg'ona shahri, O'zbekiston</p>
+                    <div class="reveal contact-card glass-card" data-reveal="left">
+                        <div class="flex items-center gap-4">
+                            <div class="contact-icon bg-emerald-500/10 text-emerald-500" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                            <div><span class="text-xs font-semibold text-slate-400 uppercase">Manzil</span><p class="text-base font-bold text-slate-900 dark:text-white">Farg'ona shahri, O'zbekiston</p></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Aloqa formasi -->
-                <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6" data-reveal="right">
                     <h3 class="text-xl font-bold font-display text-slate-900 dark:text-white">Xabar yo'llash</h3>
 
                     <form id="contact-form" class="space-y-4" novalidate>
@@ -751,7 +909,7 @@
 
                         <div>
                             <label for="form-subject" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-2">Mavzu</label>
-                            <input type="text" id="form-subject" name="subject" required maxlength="150" class="form-input" placeholder="Loyiha, taklif yoki savol">
+                            <input type="text" id="form-subject" name="subject" required maxlength="150" class="form-input" placeholder="Ilova, bot, sayt yoki boshqa taklif">
                         </div>
 
                         <div>
@@ -759,10 +917,9 @@
                                 <label for="form-message" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Xabar matni</label>
                                 <span id="message-counter" class="text-[11px] font-mono text-slate-400" aria-live="polite">0 / 2000</span>
                             </div>
-                            <textarea id="form-message" name="message" rows="5" required minlength="10" maxlength="2000" class="form-input resize-y" placeholder="Xabaringizni batafsil bayon eting..."></textarea>
+                            <textarea id="form-message" name="message" rows="5" required minlength="10" maxlength="2000" class="form-input resize-y" placeholder="G'oyangizni batafsil yozing..."></textarea>
                         </div>
 
-                        <!-- Spam botlar uchun tuzoq (odamlarga ko'rinmaydi) -->
                         <div class="hidden" aria-hidden="true">
                             <label for="form-website">Veb-sayt</label>
                             <input type="text" id="form-website" name="website" tabindex="-1" autocomplete="off">
@@ -770,7 +927,7 @@
 
                         <div id="form-status" class="hidden" role="status" aria-live="polite"></div>
 
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-accent-cyan text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100">
+                        <button type="submit" class="btn-shine w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-accent-cyan text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100">
                             <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Xabarni yuborish</span>
                         </button>
                     </form>
@@ -782,11 +939,10 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/30 dark:bg-slate-950/50">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
-                © <span id="current-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">Abduaziz Tojiboyev</strong>. Barcha huquqlar himoyalangan.
+                © <span id="current-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">Abduaziz Tojiboyev</strong>. Flutter, Kotlin va ❤ bilan.
             </p>
             <div class="flex items-center gap-4 text-lg text-slate-500">
                 <a href="https://t.me/ADD_885" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-brand-500 transition"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
@@ -797,7 +953,6 @@
         </div>
     </footer>
 
-    <!-- LOYIHA TAFSILOTLARI OYNASI -->
     <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
         <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto border-slate-200 dark:border-slate-700 shadow-2xl">
             <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-700/60 pb-4">
@@ -809,9 +964,7 @@
                     <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
                 </button>
             </div>
-
             <div id="modal-body" class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed"></div>
-
             <div class="pt-4 border-t border-slate-200 dark:border-slate-700/60 flex flex-wrap items-center justify-end gap-3">
                 <div id="modal-links" class="flex flex-wrap gap-3 mr-auto"></div>
                 <button type="button" data-close-modal class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-xs uppercase tracking-wider hover:bg-brand-700 transition">Yopish</button>
@@ -819,12 +972,10 @@
         </div>
     </div>
 
-    <!-- Yuqoriga qaytish tugmasi -->
     <a id="back-to-top" href="#hero" aria-label="Sahifa boshiga qaytish" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-2xl glass-card text-slate-700 dark:text-slate-200 hover:text-brand-500 shadow-lg flex items-center justify-center">
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </a>
 
-    <!-- Bildirishnoma (toast) -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 left-6 sm:left-auto z-[80] flex max-w-sm px-5 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 items-center gap-3 text-sm font-medium">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 shrink-0" aria-hidden="true"></i>
         <span id="toast-message"></span>

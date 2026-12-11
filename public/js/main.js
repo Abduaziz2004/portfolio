@@ -311,8 +311,10 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add('is-visible');
+          revealObserver.unobserve(el);
+          setTimeout(function () { el.style.transitionDelay = ''; }, 1400);
         });
       },
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
@@ -343,10 +345,12 @@
 
   /* ---------- 7. Typewriter ---------- */
   var words = [
-    'Python dasturchiman',
-    'C++ da kod yozaman',
+    "Flutter'da ilovalar yarataman",
+    "Kotlin'da Android ilovalar yozaman",
+    'Android Studio bilan ishlayman',
+    'Python va C++ dasturchiman',
     '3D modellar yarataman',
-    'tarmoqlarni loyihalayman',
+    'MS Office bilan bemalol ishlayman',
     'FarDTU talabasiman',
   ];
   var typewriterEl = qs('#typewriter');
@@ -422,17 +426,35 @@
     about: {
       desc: 'Abduaziz haqida qisqacha',
       run: function () {
-        return "Abduaziz Tojiboyev — FarDTU talabasi, Python/C++ dasturchi, 3D modellashtirish va tarmoq muhandisligi bilan shug'ullanadi. Shiori: <span class=\"text-amber-300\">“Harakat qil, to‘xtab qolma.”</span>";
+        return "Abduaziz Tojiboyev — FarDTU talabasi. Android Studio'da Flutter va Kotlin bilan mobil ilovalar yaratadi; Python/C++, 3ds Max, Cisco va MS Office bilan ishlaydi. Shiori: <span class=\"text-amber-300\">“Harakat qil, to‘xtab qolma.”</span>";
       },
     },
     skills: {
       desc: "Asosiy ko'nikmalar",
       run: function () {
-        var list = [['Python', 80], ['HTML/CSS/JS', 75], ['C++', 70], ['Cisco Packet Tracer', 70], ['3ds Max', 65], ['Ingliz tili (B2)', 65]];
+        var list = [['MS Office', 90], ['Flutter & Dart', 80], ['Android Studio', 80], ['Python', 80], ['Kotlin', 75], ['HTML/CSS/JS', 75], ['C++', 70], ['Cisco Packet Tracer', 70], ['3ds Max', 65], ['Ingliz tili (B2)', 65]];
         return list.map(function (s) {
           var filled = Math.round(s[1] / 10);
           return '<p><span class="inline-block w-44">' + s[0] + '</span><span class="text-emerald-400">' + '█'.repeat(filled) + '</span><span class="text-slate-700">' + '░'.repeat(10 - filled) + '</span> ' + s[1] + '%</p>';
         }).join('');
+      },
+    },
+    mobile: {
+      desc: 'Mobil dasturlash (Flutter, Kotlin)',
+      run: function () {
+        return '<p class="text-sky-400">📱 Mobil dasturlash — Android Studio</p>' +
+          '<p>• <span class="text-white">Flutter (Dart)</span> — Android va iOS uchun kross-platforma ilovalar</p>' +
+          '<p>• <span class="text-white">Kotlin</span> — native Android ilovalar</p>' +
+          '<p>• Emulyator, debugging, Gradle, APK yig\'ish</p>' +
+          '<p>• Material Design asosida chiroyli UI</p>';
+      },
+    },
+    office: {
+      desc: 'MS Office ko\'nikmalari',
+      run: function () {
+        return '<p><span class="text-blue-400">Word</span>       — rasmiy hujjatlar, formatlash</p>' +
+          '<p><span class="text-green-400">Excel</span>      — formulalar, jadvallar, diagrammalar</p>' +
+          '<p><span class="text-orange-400">PowerPoint</span> — ta\'sirli taqdimotlar</p>';
       },
     },
     projects: {
@@ -745,6 +767,223 @@
       .finally(function () { setLoading(false); });
   });
 
+
+  /* ---------- 13. Kreativ effektlar (v2) ---------- */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Hero ismini harflarga bo'lish (ekran o'quvchilar uchun to'liq matn saqlanadi)
+  function splitText(el, baseDelay) {
+    var text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    Array.prototype.forEach.call(text, function (ch, i) {
+      var span = document.createElement('span');
+      span.className = 'char';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = ch;
+      span.style.animationDelay = baseDelay + i * 0.04 + 's';
+      el.appendChild(span);
+    });
+    // Animatsiya tugagach oddiy matnga qaytaramiz — shunda gradient rang yana ishlaydi
+    setTimeout(function () {
+      el.textContent = text;
+      el.removeAttribute('aria-label');
+    }, (baseDelay + text.length * 0.04 + 0.75) * 1000);
+  }
+
+  // Yuklanish ekrani -> hero animatsiyalari
+  var preloader = qs('#preloader');
+  var loadedOnce = false;
+  function finishLoading() {
+    if (loadedOnce) return;
+    loadedOnce = true;
+    if (!reducedMotion) qsa('.split-text').forEach(function (el) { splitText(el, 0.25); });
+    root.classList.add('is-loaded');
+    if (preloader) {
+      preloader.classList.add('is-done');
+      setTimeout(function () { preloader.remove(); }, 700);
+    }
+    qsa('.hero-in').forEach(function (el, i) {
+      el.style.transitionDelay = 0.15 + i * 0.1 + 's';
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(finishLoading, 250);
+  else window.addEventListener('load', function () { setTimeout(finishLoading, 250); });
+  setTimeout(finishLoading, 2500); // sekin internetda ham uzoq kutdirmaymiz
+
+  // Texnologiyalar lentasi: uzluksiz aylanishi uchun ro'yxatni ikki marta takrorlaymiz
+  qsa('.marquee-track').forEach(function (track) {
+    Array.prototype.slice.call(track.children).forEach(function (li) {
+      var clone = li.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  });
+
+  // Raqamlarni 0 dan sanash
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var start = null;
+    var duration = 1400;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        setTimeout(function () { animateCount(entry.target); }, loadedOnce ? 0 : 900);
+      });
+    }, { threshold: 0.6 });
+    qsa('[data-count]').forEach(function (el) { el.textContent = '0'; countObserver.observe(el); });
+  }
+
+  // 3D qiyshayish (faqat sichqoncha bilan)
+  if (finePointer && !reducedMotion) {
+    qsa('[data-tilt]').forEach(function (el) {
+      var max = el.classList.contains('phone') || el.closest('.hero-photo') ? 10 : 6;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform 0.12s ease-out';
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * max).toFixed(2) + 'deg) rotateY(' + (x * max).toFixed(2) + 'deg) translateZ(0)';
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        el.style.transform = '';
+      });
+    });
+
+    // Magnit tugmalar
+    qsa('.magnetic').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - (r.left + r.width / 2);
+        var y = e.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + (x * 0.18).toFixed(1) + 'px,' + (y * 0.25).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  // Telefon maketi: soat va ekranlarni almashtirish
+  var phoneClock = qs('#phone-clock');
+  if (phoneClock) {
+    var setClock = function () {
+      var d = new Date();
+      phoneClock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    };
+    setClock();
+    setInterval(setClock, 30000);
+  }
+  var slides = qsa('.phone-slide');
+  var slideIndex = 0;
+  var phoneVisible = false;
+  if (slides.length > 1 && !reducedMotion) {
+    setInterval(function () {
+      if (!phoneVisible || document.hidden) return;
+      var current = slides[slideIndex];
+      slideIndex = (slideIndex + 1) % slides.length;
+      current.classList.remove('is-active');
+      current.classList.add('is-leaving');
+      setTimeout(function () { current.classList.remove('is-leaving'); }, 650);
+      slides[slideIndex].classList.add('is-active');
+    }, 3200);
+  }
+
+  // Kod oynasi: Flutter / Kotlin namunasi "yozilib" chiqadi
+  var CODE = {
+    flutter:
+      "import 'package:flutter/material.dart';\n\n" +
+      'void main() => runApp(const MyApp());\n\n' +
+      'class MyApp extends StatelessWidget {\n' +
+      '  const MyApp({super.key});\n\n' +
+      '  @override\n' +
+      '  Widget build(BuildContext context) {\n' +
+      '    return MaterialApp(\n' +
+      "      title: 'Abduaziz App',\n" +
+      '      theme: ThemeData(useMaterial3: true),\n' +
+      '      home: const HomePage(), // 🚀\n' +
+      '    );\n' +
+      '  }\n' +
+      '}',
+    kotlin:
+      'class MainActivity : AppCompatActivity() {\n\n' +
+      '    override fun onCreate(savedInstanceState: Bundle?) {\n' +
+      '        super.onCreate(savedInstanceState)\n' +
+      '        setContentView(R.layout.activity_main)\n\n' +
+      '        val button = findViewById<Button>(R.id.startButton)\n' +
+      '        button.setOnClickListener {\n' +
+      '            // Foydalanuvchiga xabar 👋\n' +
+      '            Toast.makeText(this, "Salom, dunyo!", Toast.LENGTH_SHORT).show()\n' +
+      '        }\n' +
+      '    }\n' +
+      '}',
+  };
+  var KEYWORDS = /^(import|void|class|extends|const|return|override|fun|val|var|super|this|true|false|null)$/;
+
+  function highlight(code) {
+    var re = /(\/\/[^\n]*)|('[^'\n]*'?|"[^"\n]*"?)|(@\w+)|([A-Za-z_]\w*)/g;
+    var out = '';
+    var last = 0;
+    var m;
+    while ((m = re.exec(code))) {
+      out += escapeHtml(code.slice(last, m.index));
+      var tok = escapeHtml(m[0]);
+      if (m[1]) out += '<span class="c">' + tok + '</span>';
+      else if (m[2]) out += '<span class="s">' + tok + '</span>';
+      else if (m[3]) out += '<span class="f">' + tok + '</span>';
+      else if (KEYWORDS.test(m[4])) out += '<span class="k">' + tok + '</span>';
+      else if (/^[A-Z]/.test(m[4])) out += '<span class="t">' + tok + '</span>';
+      else out += tok;
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  var codeView = qs('#code-view');
+  var codeTabs = qsa('[data-code-tab]');
+  var typingTimer = null;
+  var codeStarted = false;
+
+  function showCode(lang) {
+    var full = CODE[lang];
+    clearTimeout(typingTimer);
+    codeTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-code-tab') === lang)); });
+    if (reducedMotion) { codeView.innerHTML = highlight(full); return; }
+    var n = 0;
+    (function type() {
+      n = Math.min(n + 3, full.length);
+      codeView.innerHTML = highlight(full.slice(0, n));
+      if (n < full.length) typingTimer = setTimeout(type, 24);
+      else typingTimer = setTimeout(function () { showCode(lang === 'flutter' ? 'kotlin' : 'flutter'); }, 4500);
+    })();
+  }
+  codeTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { codeStarted = true; showCode(tab.getAttribute('data-code-tab')); });
+  });
+
+  var mobileSection = qs('#mobile');
+  if (codeView && mobileSection) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        phoneVisible = entries[0].isIntersecting;
+        if (phoneVisible && !codeStarted) { codeStarted = true; showCode('flutter'); }
+      }, { threshold: 0.2 }).observe(mobileSection);
+    } else {
+      phoneVisible = true;
+      showCode('flutter');
+    }
+  }
+
   /* ---------- 12. Mayda narsalar ---------- */
   // Profil rasmi yuklanmasa — chiroyli zaxira ko'rinadi
   var avatar = qs('#profile-photo');
@@ -764,6 +1003,7 @@
 
   // "Yuqoriga" tugmasi
   var backToTop = qs('#back-to-top');
+  var progressBar = qs('#scroll-progress');
   var scrollTicking = false;
   window.addEventListener(
     'scroll',
@@ -772,6 +1012,8 @@
       scrollTicking = true;
       requestAnimationFrame(function () {
         backToTop.classList.toggle('show', window.scrollY > 600);
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
         scrollTicking = false;
       });
     },
