@@ -199,10 +199,224 @@
 .terminal-caret { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* ==========================================================================
+   v2: kreativ animatsiyalar
+   ========================================================================== */
+
+/* Yuklanish ekrani — faqat JS bor bo'lsa ko'rinadi */
+#preloader { display: none; }
+.js #preloader {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+  background: #020617;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.js #preloader.is-done { opacity: 0; visibility: hidden; }
+.preloader-logo { animation: preloaderPulse 1s ease-in-out infinite alternate; }
+.preloader-bar { width: 140px; height: 3px; border-radius: 9999px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.preloader-bar span {
+  display: block; height: 100%; width: 40%; border-radius: inherit;
+  background: linear-gradient(90deg, #6366f1, #06b6d4, #ec4899);
+  animation: preloaderBar 0.9s ease-in-out infinite;
+}
+@keyframes preloaderPulse { from { transform: scale(0.96); opacity: 0.7; } to { transform: scale(1.04); opacity: 1; } }
+@keyframes preloaderBar { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+
+/* Scroll progress chizig'i */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90;
+  background: linear-gradient(90deg, #6366f1, #06b6d4, #ec4899);
+  transform-origin: 0 50%; transform: scaleX(0);
+  box-shadow: 0 0 12px rgb(99 102 241 / 0.6);
+}
+
+/* Nuqtali fon to'ri */
+.bg-dots {
+  background-image: radial-gradient(rgb(148 163 184 / 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Animatsiyalanuvchi gradient matn */
+.gradient-animate {
+  background-size: 200% auto;
+  animation: gradientShift 6s linear infinite;
+}
+@keyframes gradientShift { to { background-position: 200% center; } }
+
+/* Hero: harflar birin-ketin chiqadi */
+.split-text .char { display: inline-block; white-space: pre; color: theme('colors.brand.600'); -webkit-text-fill-color: currentColor; }
+:where(.dark) .split-text .char { color: theme('colors.brand.300'); }
+.js .split-text .char {
+  opacity: 0; transform: translateY(0.6em) rotate(6deg);
+  animation: charIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes charIn { to { opacity: 1; transform: none; } }
+
+.js .hero-in { opacity: 0; transform: translateY(18px); }
+.js .is-loaded .hero-in, .js.is-loaded .hero-in {
+  opacity: 1; transform: none;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .hero-photo { opacity: 0; transform: scale(0.92) translateY(20px); }
+.js.is-loaded .hero-photo {
+  opacity: 1; transform: none;
+  transition: opacity 1s ease 0.3s, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+
+/* Profil rasmi atrofida aylanuvchi gradient halqa */
+.photo-ring { position: relative; isolation: isolate; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(79 70 229 / 0.55); }
+.photo-ring::before {
+  content: ''; position: absolute; inset: -60%; z-index: -1;
+  background: conic-gradient(from 0deg, #6366f1, #06b6d4, #10b981, #ec4899, #6366f1);
+  animation: spin 6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Suzuvchi texnologiya belgilari */
+.float-badge {
+  position: absolute; z-index: 5;
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.5rem; border-radius: 1rem;
+  background: rgb(15 23 42 / 0.78); color: #f8fafc;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.5);
+  animation: float 6s ease-in-out infinite;
+  font-size: 0.8rem; line-height: 1.1;
+}
+.float-badge b { display: block; font-weight: 700; }
+.float-badge small { display: block; font-size: 0.65rem; color: #94a3b8; }
+@media (max-width: 420px) { .float-badge { transform: scale(0.85); } }
+
+/* 3D qiyshayish (tilt) */
+.tilt { transform-style: preserve-3d; transition: transform 0.25s ease-out; will-change: transform; }
+
+/* Scroll ishorasi */
+.scroll-hint .mouse { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
+.scroll-hint .mouse span { width: 3px; height: 7px; border-radius: 2px; background: currentColor; animation: wheel 1.6s ease-in-out infinite; }
+@keyframes wheel { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(9px); } }
+
+/* Texnologiyalar lentasi (cheksiz aylanish) */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; width: max-content; gap: 1rem; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track li {
+  @apply flex items-center gap-2 whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-semibold
+    bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-200;
+}
+.marquee-track li i { font-size: 1.15rem; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Bo'lim sarlavhalari */
+.eyebrow { @apply font-mono text-xs font-bold uppercase tracking-[0.25em] text-brand-600 dark:text-brand-400; }
+.head-line {
+  @apply h-1 mx-auto rounded-full bg-gradient-to-r from-brand-500 via-accent-cyan to-accent-pink;
+  width: 4rem;
+}
+.js .section-head .head-line { width: 0; transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+.js .section-head.is-visible .head-line { width: 6rem; }
+
+/* Reveal variantlari */
+.js .reveal[data-reveal='left'] { transform: translateX(-40px); }
+.js .reveal[data-reveal='right'] { transform: translateX(40px); }
+.js .reveal[data-reveal='zoom'] { transform: scale(0.9); }
+.js .reveal.is-visible[data-reveal] { transform: none; }
+
+/* Men haqimda: xususiyatlar */
+.about-trait { @apply flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-slate-100/70 dark:bg-slate-800/40 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-transform duration-300; }
+.about-trait i { font-size: 1.35rem; }
+.about-trait:hover { transform: translateY(-4px); }
+
+/* Telefon maketi */
+.phone {
+  position: relative; width: 270px; height: 550px; border-radius: 2.75rem; padding: 12px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.6), inset 0 0 0 2px rgb(255 255 255 / 0.04);
+}
+.phone-notch { position: absolute; top: 20px; left: 50%; width: 90px; height: 22px; transform: translateX(-50%); border-radius: 9999px; background: #020617; z-index: 3; }
+.phone-screen { position: relative; height: 100%; border-radius: 2.1rem; overflow: hidden; background: linear-gradient(180deg, #0b1224, #020617); }
+.phone-slides { position: relative; height: calc(100% - 90px); margin-top: 22px; }
+.phone-slide {
+  position: absolute; inset: 0; padding: 0 1.1rem;
+  opacity: 0; transform: translateX(30px); transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.phone-slide.is-active { opacity: 1; transform: none; }
+.phone-slide.is-leaving { opacity: 0; transform: translateX(-30px); }
+.phone .bar { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #38bdf8, #6366f1); }
+
+/* Kod oynasi */
+.code-tab { @apply text-slate-400 hover:text-white transition; }
+.code-tab[aria-selected='true'] { @apply bg-slate-800 text-white; }
+#code-view .k { color: #c084fc; }
+#code-view .s { color: #86efac; }
+#code-view .c { color: #64748b; font-style: italic; }
+#code-view .t { color: #38bdf8; }
+#code-view .f { color: #fbbf24; }
+
+.mobile-feature { @apply flex gap-4 items-start rounded-2xl p-5 transition-transform duration-300; }
+.mobile-feature:hover { transform: translateY(-4px); }
+.mobile-feature > i { @apply text-2xl mt-0.5; }
+.mobile-feature h3 { @apply font-bold text-slate-900 dark:text-white; }
+.mobile-feature p { @apply text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed; }
+
+/* Xizmat kartalari */
+.service-card {
+  @apply relative overflow-hidden rounded-3xl p-8 space-y-4 transition-all duration-300;
+}
+.service-card:hover { transform: translateY(-6px); }
+.service-card::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, #6366f1, #06b6d4, #ec4899);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+.service-card:hover::after { transform: scaleX(1); }
+.service-num { @apply absolute top-5 right-6 font-display text-5xl font-extrabold text-slate-200 dark:text-slate-800 select-none; }
+.service-icon { @apply relative w-14 h-14 rounded-2xl flex items-center justify-center text-3xl transition-transform duration-300; }
+.service-card:hover .service-icon { transform: rotate(-8deg) scale(1.08); }
+.service-card h3 { @apply relative text-xl font-bold font-display text-slate-900 dark:text-white; }
+.service-card p { @apply relative text-sm text-slate-600 dark:text-slate-400 leading-relaxed; }
+
+/* Yo'l xaritasi */
+.timeline-dot {
+  @apply absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-slate-50 dark:border-slate-950 transition-transform;
+}
+.group:hover .timeline-dot { transform: scale(1.5); }
+.timeline-dot::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 2px solid currentColor;
+  opacity: 0; animation: ping-ring 2.2s ease-out infinite; color: rgb(99 102 241 / 0.6);
+}
+@keyframes ping-ring { 0% { opacity: 0.8; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Aloqa kartalari */
+.contact-card { @apply rounded-3xl p-5 sm:p-6 flex items-center justify-between transition duration-300; }
+.contact-card:hover { transform: translateX(6px); }
+.contact-icon { @apply w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 transition-transform; }
+.contact-card:hover .contact-icon { transform: scale(1.1) rotate(-6deg); }
+
+.cmd-chip { @apply bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-accent-cyan font-mono hover:ring-1 hover:ring-accent-cyan; }
+
+/* Tugmadagi yaltirash */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite;
+}
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+.magnetic { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s; will-change: transform; }
+
 /* ---------- Chop etish (Ctrl+P) ---------- */
 @media print {
   .js .reveal, .js .skill-bar { opacity: 1 !important; transform: none !important; transition: none !important; }
-  #cursor-glow, #back-to-top, #toast, header, #terminal { display: none !important; }
+  #cursor-glow, #back-to-top, #toast, header, #terminal, #preloader, #scroll-progress { display: none !important; }
+  .js .hero-in, .js .hero-photo, .js .split-text .char { opacity: 1 !important; transform: none !important; animation: none !important; }
   .glass-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
@@ -217,4 +431,7 @@
   }
   .js .reveal { opacity: 1; transform: none; }
   .js .skill-bar { transform: none; }
+  .js .hero-in, .js .hero-photo, .js .split-text .char { opacity: 1 !important; transform: none !important; }
+  .js #preloader { display: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
 }
