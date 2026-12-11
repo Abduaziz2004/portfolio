@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#020617">
+    <title>404 — Sahifa topilmadi | Abduaziz.dev</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3C/svg%3E">
+    <!-- Bu sahifa istalgan manzilda ochilishi mumkin, shuning uchun uslublar ichida yozilgan -->
+    <style>
+        *{box-sizing:border-box;margin:0}
+        body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e2e8f0;background:radial-gradient(60rem 40rem at 10% 0%,rgba(79,70,229,.35),transparent 60%) no-repeat,radial-gradient(50rem 30rem at 100% 100%,rgba(6,182,212,.2),transparent 60%) no-repeat,#020617}
+        main{max-width:30rem;text-align:center}
+        .code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(4rem,18vw,7rem);font-weight:800;line-height:1;background:linear-gradient(135deg,#818cf8,#22d3ee,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+        h1{margin-top:1rem;font-size:1.5rem}
+        p{margin-top:.75rem;color:#94a3b8;line-height:1.6}
+        a{display:inline-block;margin-top:2rem;padding:.9rem 1.6rem;border-radius:1rem;font-weight:600;color:#fff;text-decoration:none;background:linear-gradient(90deg,#4f46e5,#06b6d4);box-shadow:0 10px 30px rgba(79,70,229,.3)}
+        a:hover{filter:brightness(1.1)}
+        a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+    </style>
+</head>
+<body>
+    <main>
+        <div class="code" aria-hidden="true">404</div>
+        <h1>Sahifa topilmadi</h1>
+        <p>Siz qidirayotgan sahifa mavjud emas yoki boshqa joyga ko'chirilgan.</p>
+        <a id="home-link" href="/">← Bosh sahifaga qaytish</a>
+    </main>
+    <!-- GitHub Pages loyiha sayti (username.github.io/portfolio/) uchun bosh sahifa manzilini aniqlaydi -->
+    <script>
+        (function () {
+            var seg = location.pathname.split('/')[1];
+            if (/\.github\.io$/.test(location.hostname) && seg) {
+                document.getElementById('home-link').href = '/' + seg + '/';
+            }
+        })();
+    </script>
+</body>
+</html>
