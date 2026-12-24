@@ -345,12 +345,10 @@
 
   /* ---------- 7. Typewriter ---------- */
   var words = [
-    "Flutter'da ilovalar yarataman",
-    "Kotlin'da Android ilovalar yozaman",
-    'Android Studio bilan ishlayman',
-    'Python va C++ dasturchiman',
-    '3D modellar yarataman',
-    'MS Office bilan bemalol ishlayman',
+    'CRM tizimlari yarataman',
+    'Telegram botlar yozaman',
+    'Veb-saytlar yarataman',
+    "Flutter'da mobil ilovalar yozaman",
     'FarDTU talabasiman',
   ];
   var typewriterEl = qs('#typewriter');
@@ -426,7 +424,7 @@
     about: {
       desc: 'Abduaziz haqida qisqacha',
       run: function () {
-        return "Abduaziz Tojiboyev — FarDTU talabasi. Android Studio'da Flutter va Kotlin bilan mobil ilovalar yaratadi; Python/C++, 3ds Max, Cisco va MS Office bilan ishlaydi. Shiori: <span class=\"text-amber-300\">“Harakat qil, to‘xtab qolma.”</span>";
+        return "Abduaziz Tojiboyev — FarDTU talabasi. Biznes uchun CRM tizimlari, Telegram botlar, veb-saytlar va mobil ilovalar yaratadi. Shiori: <span class=\"text-amber-300\">“Harakat qil, to‘xtab qolma.”</span>";
       },
     },
     skills: {
