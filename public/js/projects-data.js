@@ -34,7 +34,7 @@
       theme: "brand",
       summary: "Login va rollar, drag-and-drop savdo voronkasi va tushum prognozi bor to'liq CRM.",
       description: "Login va rollar, drag-and-drop savdo voronkasi va tushum prognozi bor to'liq CRM. Namuna loyiha, kodi GitHub'da ochiq.",
-      tech: ["Next.js 15", "TypeScript", "Prisma", "Playwright", "Docker"],
+      tech: ["Next.js 16", "TypeScript", "Prisma", "Playwright", "Docker"],
       features: ["Login va foydalanuvchi rollari", "Bitimlarni sudrab ko'chiriladigan voronka", "Unit va E2E testlar"],
       links: { github: "https://github.com/Abduaziz2004/crm-nextjs-fullstack" },
     },
